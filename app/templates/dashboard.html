@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة التحكم — CART3R</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell wide">
+    <header class="brand">
+      <div class="mark">C</div>
+      <div><p class="eyebrow">منطقة المسؤول</p><h1>CART3R <span>CONTROL</span></h1></div>
+    </header>
+    <section class="panel">
+      <div class="topline"><div><p class="eyebrow">لوحة خاصة</p><h2>الرسائل المستلمة</h2></div><span class="count">{{ submissions|length }} سجل</span></div>
+      <p class="muted">هذه المعلومات خاصة. لا تشارك رابط لوحة التحكم أو بيانات الدخول.</p>
+      {% if submissions %}
+      <div class="records">
+        {% for item in submissions %}
+        <article class="record">
+          <div class="record-head"><strong>{{ item.name }}</strong><span>#{{ item.id }}</span></div>
+          <p><b>البريد:</b> {{ item.email }}</p>
+          {% if item.phone %}<p><b>الهاتف:</b> {{ item.phone }}</p>{% endif %}
+          {% if item.username %}<p><b>اسم المستخدم/الرابط:</b> {{ item.username }}</p>{% endif %}
+          {% if item.message %}<p><b>الرسالة:</b> {{ item.message }}</p>{% endif %}
+          <p class="date">{{ item.created_at }}</p>
+          <form method="post" action="/admin/delete/{{ item.id }}" onsubmit="return confirm('هل تريد حذف هذا السجل؟')">
+            <button class="danger" type="submit">حذف السجل</button>
+          </form>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+        <div class="empty">لا توجد بيانات مستلمة حتى الآن.</div>
+      {% endif %}
+      <a class="back" href="/">عرض النموذج العام</a>
+    </section>
+    <footer>لوحة CART3R الخاصة</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="نموذج تواصل اختياري">
+  <title>CART3R COLLECTOR</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <div class="mark">C</div>
+      <div><p class="eyebrow">نموذج مشاركة بيانات</p><h1>CART3R <span>COLLECTOR</span></h1></div>
+    </header>
+
+    <section class="panel">
+      <p class="eyebrow">نموذج التواصل</p>
+      <h2>أرسل معلوماتك</h2>
+      <p class="muted">املأ الحقول التي ترغب بمشاركتها. الإرسال اختياري، وستُرسل البيانات الموضحة أدناه فقط.</p>
+
+      {% if success %}
+        <div class="notice success">تم استلام رسالتك بنجاح. شكراً لمشاركتك.</div>
+      {% endif %}
+      {% if error %}
+        <div class="notice error">{{ error }}</div>
+      {% endif %}
+
+      <form method="post" action="/submit">
+        <label>الاسم <span>*</span><input name="name" required minlength="2" maxlength="100" autocomplete="name"></label>
+        <label>البريد الإلكتروني <span>*</span><input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+        <label>رقم الهاتف <small>اختياري</small><input type="tel" name="phone" maxlength="30" autocomplete="tel"></label>
+        <label>اسم المستخدم أو رابط الحساب <small>اختياري — لا تكتب كلمة المرور</small><input name="username" maxlength="100"></label>
+        <label>رسالة أو ملاحظة <small>اختياري</small><textarea name="message" rows="4" maxlength="2000"></textarea></label>
+
+        <div class="privacy">
+          <strong>قبل الإرسال</strong>
+          <p>سيتم حفظ الاسم والبريد الإلكتروني وأي معلومات اختيارية أدخلتها، ليتمكن صاحب النموذج من الاطلاع عليها. لا ترسل كلمات مرور أو رموز تحقق أو معلومات مالية.</p>
+          <label class="consent"><input type="checkbox" name="consent" value="yes" required> قرأت التوضيح وأوافق على إرسال البيانات التي أدخلتها.</label>
+        </div>
+        <button type="submit">إرسال البيانات</button>
+      </form>
+      <p class="footnote">لا تدخل معلومات لا ترغب في مشاركتها. يمكنك إغلاق الصفحة دون إرسال شيء.</p>
+    </section>
+    <footer>© CART3R COLLECTOR</footer>
+  </main>
+</body>
+</html>
